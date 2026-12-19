@@ -1106,6 +1106,65 @@ footer p {
         font-size: 17px;
     }
 }
+ /* =========================================
+   RUNNING ANNOUNCEMENT BAR (MARQUEE)
+   ========================================= */
+.announcement-bar {
+    width: 100%;
+    background: #1E293B; /* Dark navy matching your brand theme */
+    color: #FFFFFF;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border-bottom: 2px solid #FBBF24;
+    position: relative;
+    z-index: 90;
+}
+
+.announcement-track {
+    display: inline-flex;
+    align-items: center;
+    animation: scroll-marquee 28s linear infinite;
+}
+
+.announcement-bar:hover .announcement-track {
+    animation-play-state: paused; /* Pauses on hover so customers can click easily */
+}
+
+.announcement-item {
+    display: inline-flex;
+    align-items: center;
+    padding-right: 60px;
+}
+
+.announcement-item a {
+    color: #FBBF24;
+    text-decoration: none;
+    margin: 0 24px;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.announcement-item a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.announcement-sep {
+    color: #64748B;
+    font-weight: 400;
+}
+
+@keyframes scroll-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
  </style>
 
 <!-- Google Structured Data (Schema.org) -->
@@ -1167,7 +1226,22 @@ footer p {
         </nav>
     </div>
 </header>
- 
+ <!-- RUNNING ANNOUNCEMENT BAR -->
+<div class="announcement-bar" role="region" aria-label="Store Announcements">
+    <div class="announcement-track">
+        <div class="announcement-item">
+            <a href="#new-arrivals">✨ 1. Kinusaiga art kit is now available, you can ask for customization — Shop DIY Kit ➔</a>
+            <span class="announcement-sep">•</span>
+            <a href="https://wa.me/917507807673?text=Hello%2C%20I%20would%20like%20to%20place%20a%20bulk%20order%20(minimum%205%20items)%20and%20avail%20the%2010%25%20discount." target="_blank">🎁 2. Order bulk (minimum 5) and opt 10% discount — WhatsApp Us ➔</a>
+        </div>
+        <!-- Duplicate copy for seamless continuous scrolling -->
+        <div class="announcement-item" aria-hidden="true">
+            <a href="#new-arrivals">✨ 1. Kinusaiga art kit is now available, you can ask for customization — Shop DIY Kit ➔</a>
+            <span class="announcement-sep">•</span>
+            <a href="https://wa.me/917507807673?text=Hello%2C%20I%20would%20like%20to%20place%20a%20bulk%20order%20(minimum%205%20items)%20and%20avail%20the%2010%25%20discount." target="_blank">🎁 2. Order bulk (minimum 5) and opt 10% discount — WhatsApp Us ➔</a>
+        </div>
+    </div>
+</div>
 <!-- HERO -->
 <section id="home">
     <div class="hero-wrapper">
